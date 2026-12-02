@@ -1,10 +1,14 @@
 ---
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import Icon from '../components/Icon.astro';
+import ContentLink from '../components/ContentLink.astro';
 import { getPublicationCategories, getPublications } from '../lib/publications';
-import { profile } from '../config';
 
+const page = await getEntry('papersPage', 'papers');
+if (!page) throw new Error('Missing papers page content');
+const { Content } = await render(page);
 const pubs = getPublications();
 const categories = getPublicationCategories();
 
@@ -20,23 +24,26 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
 const doiCount = pubs.filter((p) => p.doi).length;
 const firstYear = years.at(-1) ?? 0;
 const lastYear = years[0] ?? 0;
-const description = `${pubs.length} publications on data visualisation, visual analytics and human-AI collaboration, ${firstYear} to ${lastYear}.`;
+const description = `${pubs.length} publications. ${page.data.description} Covers ${firstYear} to ${lastYear}.`;
 ---
 
-<BaseLayout title="Papers" description={description}>
+<BaseLayout title={page.data.title} description={description}>
   <div class="container-wide py-12 sm:py-16">
-    <header class="max-w-2xl">
-      <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">Papers</h1>
+    <header>
+      <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+        {page.data.title}
+      </h1>
       <p class="prose-body mt-3 text-[var(--fg-muted)]">
-        {pubs.length} publications from {firstYear} to {lastYear}, across journals,
-        conferences, preprints and book chapters. {doiCount} are available via DOI.
+        Browse {pubs.length} publications from {firstYear} to {lastYear}, spanning
+        journals, conferences, preprints, reports, theses and book chapters.
+        {doiCount} have a DOI.
       </p>
     </header>
 
     <div class="sticky top-16 z-30 -mx-6 mt-8 border-y border-[var(--border)] bg-[color-mix(in_oklch,var(--bg)_92%,transparent)] px-6 py-3 backdrop-blur-md sm:-mx-8 sm:px-8">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="relative sm:w-72">
-          <label for="pub-search" class="sr-only">Search publications</label>
+          <label for="pub-search" class="sr-only">{page.data.searchLabel}</label>
           <span
             class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[var(--fg-subtle)]"
           >
@@ -45,20 +52,24 @@ const description = `${pubs.length} publications on data visualisation, visual a
           <input
             type="search"
             id="pub-search"
-            placeholder="Search title, author, venue…"
+            placeholder={page.data.searchPlaceholder}
             autocomplete="off"
             class="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] py-1.5 pr-3 pl-8 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:border-[var(--color-accent-500)] focus:outline-none"
           />
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by type">
+        <div
+          class="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label={page.data.filterLabel}
+        >
           <button
             type="button"
             class="filter-pill cursor-pointer rounded-full border border-[var(--border-strong)] px-3 py-1 text-[0.78rem] font-medium transition-colors"
             data-filter="all"
             aria-pressed="true"
           >
-            All
+            {page.data.allLabel}
           </button>
           {
             categories.map((category) => (
@@ -101,13 +112,12 @@ const description = `${pubs.length} publications on data visualisation, visual a
       hidden
       class="rounded-md border border-dashed border-[var(--border-strong)] px-6 py-12 text-center text-[var(--fg-muted)]"
     >
-      No publications match your search.
+      {page.data.emptyState}
     </p>
 
-    <p class="mt-12 border-t border-[var(--border)] pt-6 text-sm text-[var(--fg-subtle)]">
-      Looking for something specific? <a href="https://scholar.google.com/citations?user=sTfJNSIAAAAJ&hl=en" rel="noopener" target="_blank">Search Google Scholar</a>{' '}
-      or <a href={`mailto:${profile.email}`}>email me</a>.
-    </p>
+    <div class="prose-content mt-12 border-t border-[var(--border)] pt-6 text-sm text-[var(--fg-subtle)]">
+      <Content components={{ a: ContentLink }} />
+    </div>
   </div>
 </BaseLayout>
 

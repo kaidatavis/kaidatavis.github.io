@@ -1,83 +1,19 @@
 ---
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { route } from '../lib/routes';
 import Icon from '../components/Icon.astro';
+import ContentLink from '../components/ContentLink.astro';
 import { profile, socials } from '../config';
 
-interface Role {
-  title: string;
-  period: string;
-  org: string;
-  orgUrl?: string;
-  points?: string[];
-}
-
-const roles: Role[] = [
-  {
-    title: 'Associate Professor',
-    period: '2022–present',
-    org: 'School of Computer Science, University of Nottingham, UK',
-    points: [
-      'Co-director of the Visualization, Text Analytics, and Graphics (VisTAG) research group.',
-      'Founder and convenor of Generative AI Nottingham, a university-wide generative AI initiative.',
-      'Co-organiser of the Visualisation Interest Group at the Alan Turing Institute, the UK national centre for AI and data science.',
-      'Chair of Eurographics UK, the largest European professional association for computer graphics.',
-      'The School ranks 97th in the QS World University Rankings 2026, and Nottingham is part of the UK Russell Group.',
-    ],
-  },
-  {
-    title: 'Associate Professor in Data Analytics',
-    period: '2015–2022',
-    org: 'Department of Computer Science, Middlesex University, UK',
-    points: [
-      'Six data science projects with total funding over £300k, in defence, intelligence, autonomous driving and social media.',
-      'Co-founder of the MSc by Research in Data Science.',
-      'Chair of the departmental internal and external collaboration committee.',
-      'Member of the Faculty of Science and Technology Knowledge Exchange and Entrepreneurship committee.',
-    ],
-  },
-  {
-    title: 'Senior Lecturer in Visual Analytics',
-    period: '2010–2015',
-    org: 'Department of Computer Science, Middlesex University, UK',
-    points: [
-      'Seven data science projects with total funding of £12 million, in big data and intelligence analysis.',
-      'Founder of the MSc by Research in Visual Analytics, the first of its kind in the UK.',
-      'Co-director of the Interaction Design Centre from 2018 to 2020, an HCI research group of around 10 staff.',
-    ],
-  },
-  {
-    title: 'Bioinformatics Specialist',
-    period: '2009–2010',
-    org: 'The John Curtin School of Medical Research, Australian National University, Australia',
-    points: [
-      'Phenomics ontology driven database.',
-      'Next-generation DNA sequencing data management.',
-    ],
-  },
-  {
-    title: 'Senior Research Scientist',
-    period: '2008–2009',
-    org: 'ICT Centre, Commonwealth Scientific and Industrial Research Organisation (CSIRO), Australia',
-    points: [
-      'Leader of the visual analysis team for the Australian National Cancer Genomics flagship, with total funding of A$100 million.',
-    ],
-  },
-  {
-    title: 'Research Fellow',
-    period: '2004–2008',
-    org: 'National ICT Australia / School of Information Technologies, University of Sydney, Australia',
-    points: [
-      'Development of novel analysis and visualisation methods for large networks.',
-      'Contributor to GEOMI, an open-source 3D network visualisation package.',
-    ],
-  },
-];
+const page = await getEntry('bioPage', 'bio');
+if (!page) throw new Error('Missing bio page content');
+const { Content } = await render(page);
 ---
 
 <BaseLayout
-  title="Bio"
-  description="Kai Xu, Associate Professor in Computer Science at the University of Nottingham. Co-director of the Visualization, Text Analytics, and Graphics Group (VisTAG). Research on human-AI collaboration, machine learning and data visualisation."
+  title={page.data.title}
+  description={page.data.description}
 >
   <div class="container-page py-12 sm:py-16">
     <header class="flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -118,11 +54,13 @@ const roles: Role[] = [
     </header>
 
     <section class="mt-14">
-      <h2 class="font-serif text-xl font-semibold tracking-tight">Career</h2>
+      <h2 class="font-serif text-xl font-semibold tracking-tight">
+        {page.data.careerHeading}
+      </h2>
 
       <ol class="mt-6 space-y-8">
         {
-          roles.map((role) => (
+          page.data.roles.map((role) => (
             <li class="relative border-l-2 border-[var(--border)] pl-6">
               <span class="absolute -left-[5px] top-1.5 size-2 rounded-full bg-[var(--color-accent-500)]" />
               <h3 class="font-serif text-lg font-semibold tracking-tight">
@@ -140,7 +78,7 @@ const roles: Role[] = [
                   role.org
                 )}
               </p>
-              {role.points && (
+              {role.points.length > 0 && (
                 <ul class="mt-2 list-disc space-y-1 pl-5 text-[0.95rem] leading-relaxed text-[var(--fg-muted)] marker:text-[var(--fg-subtle)]">
                   {role.points.map((point) => (
                     <li>{point}</li>
@@ -154,15 +92,7 @@ const roles: Role[] = [
     </section>
 
     <section class="prose-body mt-14 border-t border-[var(--border)] pt-8 text-[var(--fg-muted)]">
-      <p>
-        I received my PhD in Computer Science in 2004 from the{' '}
-        <a href="http://www.uq.edu.au/" rel="noopener" target="_blank">University of Queensland</a>,
-        which ranks 42nd in the QS World University Rankings. Before that I
-        graduated from the{' '}
-        <a href="http://en.sjtu.edu.cn/" rel="noopener" target="_blank"
-          >Shanghai Jiao Tong University</a
-        > in 1999 with a BEng in Computer Engineering.
-      </p>
+      <Content components={{ a: ContentLink }} />
     </section>
 
     <p class="mt-10 border-t border-[var(--border)] pt-6 text-sm text-[var(--fg-subtle)]">

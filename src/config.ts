@@ -40,6 +40,7 @@ export const nav = [
   { href: '/funding', label: 'Funding' },
   { href: '/papers', label: 'Papers' },
   { href: '/services', label: 'Services' },
-  { href: '/projects', label: 'Students' },
+  { href: '/students', label: 'Students' },
+  { href: '/projects', label: 'Projects' },
   { href: '/bio', label: 'CV' },
 ] as const;

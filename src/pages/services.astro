@@ -1,21 +1,27 @@
 ---
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { serviceGroups } from '../data/services';
+import ContentLink from '../components/ContentLink.astro';
+
+const page = await getEntry('servicesPage', 'services');
+if (!page) throw new Error('Missing services page content');
+const { Content } = await render(page);
+const serviceGroups = page.data.groups;
 
 const itemCount = serviceGroups.reduce((n, g) => n + g.items.length, 0);
-const description = `Professional service: ${itemCount} roles across learned societies, editorial work, workshops, programme committees and peer review.`;
+const description = `${page.data.description} ${itemCount} roles are listed.`;
 ---
 
-<BaseLayout title="Services" description={description}>
+<BaseLayout title={page.data.title} description={description}>
   <div class="container-page py-12 sm:py-16">
-    <header class="max-w-2xl">
-      <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">Services</h1>
-      <p class="prose-body mt-3 text-[var(--fg-muted)]">
-        Service to the visualisation, graphics and computer science communities: organising
-        workshops and seminars, editorial work, programme committees, and reviewing for journals
-        and conferences.
-      </p>
+    <header>
+      <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+        {page.data.title}
+      </h1>
+      <div class="prose-body prose-content mt-3 text-[var(--fg-muted)]">
+        <Content components={{ a: ContentLink }} />
+      </div>
     </header>
 
     {

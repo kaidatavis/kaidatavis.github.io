@@ -1,9 +1,18 @@
 ---
+import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { grants } from "../data/funding";
-import { serviceGroups } from "../data/services";
-import { awards } from "../data/awards";
 import { route } from "../lib/routes";
+
+const fundingPage = await getEntry("fundingPage", "funding");
+const servicesPage = await getEntry("servicesPage", "services");
+const awardsPage = await getEntry("awards", "awards");
+if (!fundingPage || !servicesPage || !awardsPage) {
+  throw new Error("Missing highlights source content");
+}
+
+const grants = fundingPage.data.grants;
+const serviceGroups = servicesPage.data.groups;
+const awards = awardsPage.data.items;
 
 /** Each section shows at most this many entries, newest first. */
 const LIMIT = 4;

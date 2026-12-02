@@ -1,22 +1,32 @@
 ---
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { grants } from '../data/funding';
 import { profile } from '../config';
+import ContentLink from '../components/ContentLink.astro';
+
+const page = await getEntry('fundingPage', 'funding');
+if (!page) throw new Error('Missing funding page content');
+const { Content } = await render(page);
+const grants = page.data.grants;
 
 const first = grants.at(-1)?.year ?? 0;
 const last = grants.at(0)?.year ?? 0;
-const description = `Research funding and grants, ${first} to ${last}, in data visualisation, visual analytics, human-AI collaboration and data science.`;
+const description = `${page.data.description} Covers ${first} to ${last}.`;
 ---
 
-<BaseLayout title="Funding" description={description}>
+<BaseLayout title={page.data.title} description={description}>
   <div class="container-page py-12 sm:py-16">
-    <header class="max-w-2xl">
-      <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">Funding</h1>
-      <p class="prose-body mt-3 text-[var(--fg-muted)]">
-        {grants.length} funded projects from {first} to {last}, spanning visual analytics,
-        intelligence analysis, health certification and data science. Amounts are as recorded at
-        the time of award; some figures are total project values rather than my own share.
-      </p>
+    <header>
+      <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+        {page.data.title}
+      </h1>
+      <div class="prose-body prose-content mt-3 text-[var(--fg-muted)]">
+        <p>
+          {grants.length} funded research projects from {first} to {last}, spanning
+          visual analytics, intelligence analysis, human-centred AI and data science.
+        </p>
+        <Content components={{ a: ContentLink }} />
+      </div>
     </header>
 
     <ol class="mt-12 space-y-6">
@@ -72,7 +82,9 @@ const description = `Research funding and grants, ${first} to ${last}, in data v
     </ol>
 
     <p class="mt-12 border-t border-[var(--border)] pt-6 text-sm text-[var(--fg-subtle)]">
-      Details of any individual award are available on request — <a href={`mailto:${profile.email}`}>email me</a>.
+      Details of any individual award are available on request — <a
+        href={`mailto:${profile.email}`}>email me</a
+      >.
     </p>
   </div>
 </BaseLayout>

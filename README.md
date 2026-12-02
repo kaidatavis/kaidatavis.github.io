@@ -29,11 +29,12 @@ pull request. Neither one deploys anything.
 ```text
 src/
 ├── components/        Header, Footer, ThemeToggle, Icon, cards
-├── content/projects/  Markdown files, one per project idea
+├── content/
+│   ├── awards/        Awards used by /highlights
+│   ├── pages/         Page copy, grouped by route
+│   └── projects/      Markdown files, one per project idea
 ├── data/
-│   ├── funding.ts     Grant history
-│   ├── publications.bib  BibTeX source of truth for /papers
-│   └── services.ts    Professional service and reviewing
+│   └── publications.bib  BibTeX source of truth for /papers
 ├── layouts/           BaseLayout
 ├── lib/
 │   ├── bibtex.ts      Dependency-free BibTeX parser
@@ -44,6 +45,32 @@ src/
 
 docs/                  Built site: the folder GitHub Pages publishes
 ```
+
+### Editing page content
+
+Page content lives in Markdown under `src/content/pages/`, with matching folder
+and file names:
+
+| Page | Content file |
+| :--- | :--- |
+| Home | `src/content/pages/index/index.md` |
+| CV | `src/content/pages/bio/bio.md` |
+| Funding | `src/content/pages/funding/funding.md` |
+| Papers | `src/content/pages/papers/papers.md` |
+| Services | `src/content/pages/services/services.md` |
+| Students | `src/content/pages/students/students.md` |
+| Projects | `src/content/pages/projects/ideas.md` |
+
+The Markdown body contains editable prose. Structured records such as career
+roles, grants, service entries and scholarships are stored as typed frontmatter
+in the same page file. Student information and scholarship records are on the
+Students page, while the Projects page contains the project overview and ideas.
+`/highlights` is generated from those records plus
+`src/content/awards/awards.md`; it has no separate content file. The 404 page
+stays in Astro because it is expected to change infrequently.
+
+Frontmatter schemas are defined in `src/content.config.ts`, so `pnpm typecheck`
+reports missing or invalid fields.
 
 ### Adding a project
 
