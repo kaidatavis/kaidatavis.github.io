@@ -15,7 +15,7 @@ Develop tools that help researchers explore a field, understand relationships ac
 
 ### Idea 2: Human-Centred Agentic Science for Quantitative Research
 
-There are many different types of quantitative research. Here we use human-guided machine learning for automated trading as an example: combining market data with news sentiment, exploring reinforcement-learning and time-series anomaly-detection approaches, and building interactive tools to compare and tune models. The focus is on helping researchers inspect performance and guide experimentation, rather than assuming a model will reliably make profitable trades. [Read more about this project idea](https://kaixu.wordpress.com/2024/09/15/llm-for-automated-trading/).
+There are many different types of quantitative research. Here we use human-guided machine learning for automated trading as an example: combining market data with news sentiment, exploring reinforcement-learning and time-series anomaly-detection approaches, and building interactive tools to compare and tune models. The focus is on helping researchers inspect performance and guide experimentation, rather than assuming a model will reliably make profitable trades. [Read more about this project idea](https://www.linkedin.com/pulse/human-centred-agentic-science-4-quantitative-research-kai-xu-mdhse/).
 
 ### Idea 3: Human-Centred Agentic Science for Qualitative Research
 
