@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: Research project ideas for PhD, internship and MSc students.
+description: Current research project ideas for PhD, internship and MSc students.
 ---
 
 ## Project Ideas

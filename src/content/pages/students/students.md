@@ -1,6 +1,6 @@
 ---
 title: Students
-description: Information for internship and PhD students, including current and previous scholarship opportunities.
+description: Guidance for prospective internship and PhD students, including application advice and current or previous scholarship opportunities.
 scholarships:
   - year: '2027'
     items:

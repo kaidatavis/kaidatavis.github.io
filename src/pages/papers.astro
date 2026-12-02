@@ -29,13 +29,14 @@ const description = `${pubs.length} publications. ${page.data.description} Cover
 
 <BaseLayout title={page.data.title} description={description}>
   <div class="container-wide py-12 sm:py-16">
-    <header class="max-w-2xl">
+    <header>
       <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
         {page.data.title}
       </h1>
       <p class="prose-body mt-3 text-[var(--fg-muted)]">
-        {pubs.length} publications from {firstYear} to {lastYear}, across journals,
-        conferences, preprints and book chapters. {doiCount} are available via DOI.
+        Browse {pubs.length} publications from {firstYear} to {lastYear}, spanning
+        journals, conferences, preprints, reports, theses and book chapters.
+        {doiCount} have a DOI.
       </p>
     </header>
 

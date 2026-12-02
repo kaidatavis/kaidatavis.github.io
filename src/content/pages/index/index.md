@@ -1,6 +1,6 @@
 ---
 title: Human-AI Collaboration
-description: Kai Xu is an Associate Professor at the University of Nottingham, working on human-AI collaboration, data visualisation and visual analytics.
+description: Kai Xu is an Associate Professor at the University of Nottingham, working on human-AI collaboration, data visualisation, provenance and sensemaking.
 newsHeading: News
 newsYear: 2026
 contactHeading: Get in touch

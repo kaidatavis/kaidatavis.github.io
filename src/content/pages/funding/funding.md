@@ -1,4 +1,6 @@
 ---
+
+Amounts are as recorded at the time of award; some figures represent the total project value rather than my share.
 title: Funding
 description: Research funding and grants in data visualisation, visual analytics, human-AI collaboration and data science.
 grants:
@@ -165,5 +167,3 @@ grants:
     amount: A$33,000
     description: Co-investigator on the taskforce.
 ---
-
-These projects span visual analytics, intelligence analysis, health certification and data science. Amounts are as recorded at the time of award; some figures are total project values rather than my own share.

@@ -1,6 +1,6 @@
 ---
 title: Services
-description: Professional service across learned societies, editorial work, workshops, programme committees and peer review.
+description: Professional service to the visualisation, graphics and computer science communities.
 groups:
   - title: Networks and professional leadership
     blurb: Ongoing roles with learned societies, research networks and funding bodies.
@@ -208,4 +208,4 @@ groups:
         years: '2011'
 ---
 
-Service to the visualisation, graphics and computer science communities: organising workshops and seminars, editorial work, programme committees, and reviewing for journals and conferences.
+A record of professional service to the visualisation, graphics and computer science communities, including leadership roles, workshops, editorial work, programme committees and peer reviewing.
