@@ -1,6 +1,4 @@
 ---
-
-Amounts are as recorded at the time of award; some figures represent the total project value rather than my share.
 title: Funding
 description: Research funding and grants in data visualisation, visual analytics, human-AI collaboration and data science.
 grants:
