@@ -129,10 +129,14 @@ const news: NewsItem[] = [
           >, UK.
         </p>
 
+        <p class="mt-4 text-lg leading-relaxed text-[var(--fg)]">
+          {page.data.researchSummary}
+        </p>
+
         <div class="mt-5 flex flex-wrap items-center gap-2">
           <a
             href={`mailto:${profile.email}`}
-            class="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent-700)] px-3.5 py-2 text-sm font-medium text-white no-underline transition-colors hover:bg-[var(--color-accent-800)] dark:bg-[var(--color-accent-500)] dark:text-[var(--color-accent-950)] dark:hover:bg-[var(--color-accent-400)]"
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] px-3 py-2 text-sm text-[var(--fg-muted)] no-underline transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
           >
             <Icon name="mail" class="size-4" />
             Get in touch
@@ -153,6 +157,19 @@ const news: NewsItem[] = [
               </a>
             ))
           }
+          <a
+            href={route("/projects")}
+            class="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent-700)] px-3.5 py-2 text-sm font-medium text-white no-underline transition-colors hover:bg-[var(--color-accent-800)] dark:bg-[var(--color-accent-500)] dark:text-[var(--color-accent-950)] dark:hover:bg-[var(--color-accent-400)]"
+          >
+            Explore research
+            <Icon name="arrowRight" class="size-4" />
+          </a>
+          <a
+            href={route("/students")}
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] px-3.5 py-2 text-sm font-medium text-[var(--fg)] no-underline transition-colors hover:bg-[var(--bg-subtle)]"
+          >
+            For students
+          </a>
         </div>
       </div>
     </div>
@@ -160,6 +177,7 @@ const news: NewsItem[] = [
 
   <!-- Intro -->
   <section class="container-page py-10">
+    <h2 class="mb-4 font-serif text-xl font-semibold tracking-tight">About</h2>
     <div
       class="prose-body prose-content max-w-none text-[0.95rem] leading-relaxed text-[var(--fg-muted)]"
     >

@@ -65,6 +65,9 @@ The Markdown body contains editable prose. Structured records such as career
 roles, grants, service entries and scholarships are stored as typed frontmatter
 in the same page file. Student information and scholarship records are on the
 Students page, while the Projects page contains the project overview and ideas.
+The homepage's `researchSummary` frontmatter controls the short introduction
+under the profile. Edit the `ideas` list in `projects/ideas.md` to change the
+project cards; each card has a `title`, `description` and external `url`.
 `/highlights` is generated from those records plus
 `src/content/awards/awards.md`; it has no separate content file. The 404 page
 stays in Astro because it is expected to change infrequently.

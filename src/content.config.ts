@@ -43,6 +43,7 @@ const pageMeta = z.object({
 const indexPage = defineCollection({
   loader: glob({ base: './src/content/pages/index', pattern: 'index.md' }),
   schema: pageMeta.extend({
+    researchSummary: z.string(),
     newsHeading: z.string().default('News'),
     newsYear: z.number(),
     contactHeading: z.string(),
@@ -103,7 +104,15 @@ const projectsPage = defineCollection({
     base: './src/content/pages/projects',
     pattern: 'ideas.md',
   }),
-  schema: pageMeta,
+  schema: pageMeta.extend({
+    ideas: z.array(
+      z.object({
+        title: z.string(),
+        description: z.string(),
+        url: z.url(),
+      }),
+    ),
+  }),
 });
 
 const studentsPage = defineCollection({

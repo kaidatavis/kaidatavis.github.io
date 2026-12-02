@@ -1,11 +1,12 @@
 ---
 title: Human-AI Collaboration
 description: Kai Xu is an Associate Professor at the University of Nottingham, working on human-AI collaboration, data visualisation, provenance and sensemaking.
+researchSummary: I combine human-centred AI and data visualisation to help people explore information and advance scientific discovery.
 newsHeading: News
 newsYear: 2026
 contactHeading: Get in touch
 contactCompany: If you are a company or academic interested in visualisation or human-centred AI, I would be glad to hear from you.
-contactStudent: If you are a student looking for an internship or PhD, the projects page lists current opportunities and scholarship details.
+contactStudent: If you are a student looking for an internship or PhD, see opportunities and scholarship details in
 ---
 
 I am an **Associate Professor** in the [School of Computer Science](https://www.nottingham.ac.uk/computerscience/) at the [University of Nottingham](https://www.nottingham.ac.uk/), UK. I am **co-director** of [The Visualization, Text Analytics, and Graphics Group](https://www.nottingham.ac.uk/computerscience/research/visualization-and-computer-graphics/visualization-and-computer-graphics.aspx), an organiser of the [Visualisation Interest Group](https://www.turing.ac.uk/research/interest-groups/visualization) at the Alan Turing Institute, and chair of the [UK branch of Eurographics](http://eguk.org.uk/).
