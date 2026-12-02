@@ -1,0 +1,21 @@
+---
+import { route } from '../lib/routes';
+
+interface Props {
+  href: string;
+  title?: string;
+}
+
+const { href, ...attributes } = Astro.props;
+const internal = href.startsWith('/');
+const external = /^https?:\/\//.test(href);
+---
+
+<a
+  href={internal ? route(href) : href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  {...attributes}
+>
+  <slot />
+</a>
